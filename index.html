@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exclusive USA Rewards & Giveaways | Trusted Portal</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0056b3;
+            --secondary: #ff9900;
+            --bg: #f4f7f6;
+            --text: #333;
+            --white: #fff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); overflow-x: hidden; }
+        
+        /* Top Bar & Ticker */
+        .top-bar { background: #111; color: var(--white); padding: 8px 15px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+        .telegram-btn { background: #0088cc; color: white; padding: 5px 12px; border-radius: 20px; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 8px; transition: 0.3s;}
+        .telegram-btn:hover { background: #005f8e; }
+        .ticker-wrap { width: 60%; overflow: hidden; background: #222; border-radius: 5px; padding: 5px; }
+        .ticker { display: flex; white-space: nowrap; animation: ticker 20s linear infinite; color: #00ff00; font-weight: bold;}
+        @keyframes ticker { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+
+        /* Header */
+        header { background: var(--white); text-align: center; padding: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .logo { font-size: 28px; font-weight: 700; color: var(--primary); display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .trust-badges { margin-top: 10px; display: flex; justify-content: center; gap: 15px; font-size: 24px; color: #28a745; }
+
+        /* Ads Container */
+        .ad-container { width: 100%; max-width: 728px; margin: 20px auto; text-align: center; overflow: hidden; }
+        .bottom-ads { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin: 40px 0; }
+
+        /* Hero Section */
+        .hero { text-align: center; padding: 40px 20px; background: linear-gradient(135deg, var(--primary), #003d82); color: white; }
+        .hero h1 { font-size: 36px; margin-bottom: 10px; }
+        .hero p { font-size: 18px; color: #e0e0e0; }
+
+        /* Offers Grid */
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: var(--white); border-radius: 15px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.1); transition: transform 0.3s; position: relative; }
+        .card:hover { transform: translateY(-10px); }
+        .card img { width: 100%; height: 200px; object-fit: cover; }
+        .card-body { padding: 25px; text-align: center; }
+        .card-title { font-size: 20px; font-weight: 700; margin-bottom: 15px; color: var(--primary); }
+        .btn { display: inline-block; background: var(--secondary); color: white; padding: 15px 25px; border-radius: 30px; text-decoration: none; font-size: 18px; font-weight: 700; width: 100%; box-shadow: 0 4px 15px rgba(255,153,0,0.4); transition: 0.3s; animation: pulse 2s infinite; }
+        .btn:hover { background: #e68a00; transform: scale(1.05); }
+        .badge { position: absolute; top: 15px; right: 15px; background: red; color: white; padding: 5px 10px; border-radius: 5px; font-weight: bold; font-size: 12px; }
+        
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,153,0,0.7); } 70% { box-shadow: 0 0 0 15px rgba(255,153,0,0); } 100% { box-shadow: 0 0 0 0 rgba(255,153,0,0); } }
+
+        /* Live Notification Popup (Bottom Left) */
+        .toast-notification { position: fixed; bottom: -100px; left: 20px; background: white; padding: 15px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 15px; width: 320px; z-index: 9999; transition: bottom 0.5s ease-in-out; border-left: 5px solid #28a745; }
+        .toast-notification.show { bottom: 20px; }
+        .toast-img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+        .toast-text h4 { font-size: 14px; color: var(--primary); margin-bottom: 3px; }
+        .toast-text p { font-size: 12px; color: #555; }
+        .time-ago { font-size: 10px; color: #999; }
+
+        /* Static Comments Section */
+        .comments-section { background: white; padding: 30px; border-radius: 10px; margin-top: 50px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .comments-header { font-size: 22px; font-weight: 700; margin-bottom: 20px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .comment { display: flex; gap: 15px; margin-bottom: 20px; }
+        .comment img { width: 50px; height: 50px; border-radius: 50%; }
+        .comment-content { background: #f0f2f5; padding: 10px 15px; border-radius: 15px; width: 100%; }
+        .comment-name { font-weight: 700; font-size: 14px; color: #1c1e21; }
+        .comment-text { font-size: 14px; color: #1c1e21; margin-top: 3px; }
+        .comment-actions { font-size: 12px; color: #65676b; margin-top: 5px; display: flex; gap: 15px; font-weight: 600; cursor: pointer; }
+        
+        footer { background: #111; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .top-bar { flex-direction: column; gap: 10px; }
+            .ticker-wrap { width: 100%; }
+            .toast-notification { left: 50%; transform: translateX(-50%); width: 90%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <a href="https://t.me/+x6FDZ0s35oU0ZmU1" target="_blank" class="telegram-btn">
+            <i class="fab fa-telegram"></i> Join Telegram Channel
+        </a>
+        <div class="ticker-wrap">
+            <div class="ticker" id="ticker-text">
+                🔥 Live Update: Sarah from NY just won $1,000 Aldi Card! • Mike from CA claimed $50k entry! • John from TX received a $1,000 Voucher! 🔥
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-gift"></i> USA Trusted Rewards
+        </div>
+        <div class="trust-badges">
+            <i class="fa-solid fa-shield-halved" title="Secure"></i>
+            <i class="fa-solid fa-check-circle" title="Verified"></i>
+            <i class="fa-solid fa-lock" title="Encrypted"></i>
+        </div>
+        <p style="margin-top: 10px; color: #666; font-size: 14px;">100% Verified & Secure United States Offers</p>
+    </header>
+
+    <!-- Top Ad Placement -->
+    <div class="ad-container">
+        <script>
+            atOptions = { 'key' : '4aafe09492b089256342c7f5681abad0', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://compassionpersonify.com/4aafe09492b089256342c7f5681abad0/invoke.js"></script> 
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Exclusive Offers for USA Residents!</h1>
+        <p>Choose your preferred reward below and claim your chance instantly. Limited spots available today!</p>
+    </div>
+
+    <!-- Offers Section -->
+    <div class="container">
+        <div class="grid" id="offers-grid">
+            <!-- Offers will be injected here by JS to randomize them and make them look dynamic -->
+        </div>
+
+        <!-- Static Comments Section (Bottom) -->
+        <div class="comments-section">
+            <div class="comments-header">Recent Comments (Live)</div>
+            <div id="static-comments"></div>
+        </div>
+    </div>
+
+    <!-- Bottom Ad Placements (Multiple as requested) -->
+    <div class="bottom-ads">
+        <!-- Adding 4 ad blocks to keep the layout nice but fulfilling the request of multiple ads -->
+        <div class="ad-container">
+            <script> atOptions = { 'key' : '4aafe09492b089256342c7f5681abad0', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} }; </script>
+            <script src="https://compassionpersonify.com/4aafe09492b089256342c7f5681abad0/invoke.js"></script> 
+        </div>
+        <div class="ad-container">
+            <script> atOptions = { 'key' : '4aafe09492b089256342c7f5681abad0', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} }; </script>
+            <script src="https://compassionpersonify.com/4aafe09492b089256342c7f5681abad0/invoke.js"></script> 
+        </div>
+        <div class="ad-container">
+            <script> atOptions = { 'key' : '4aafe09492b089256342c7f5681abad0', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} }; </script>
+            <script src="https://compassionpersonify.com/4aafe09492b089256342c7f5681abad0/invoke.js"></script> 
+        </div>
+        <div class="ad-container">
+            <script> atOptions = { 'key' : '4aafe09492b089256342c7f5681abad0', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} }; </script>
+            <script src="https://compassionpersonify.com/4aafe09492b089256342c7f5681abad0/invoke.js"></script> 
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 USA Trusted Rewards. All rights reserved.</p>
+        <p style="font-size: 12px; margin-top: 10px; color: #888;">This site is an independent reward portal. Brands mentioned are not affiliated with this promotion.</p>
+        
+        <!-- Histats.com START (aync)-->
+        <div style="margin-top: 20px;">
+            <script type="text/javascript">var _Hasync= _Hasync|| [];
+            _Hasync.push(['Histats.start', '1,4879532,4,0,0,0,00010000']);
+            _Hasync.push(['Histats.fasi', '1']);
+            _Hasync.push(['Histats.track_hits', '']);
+            (function() {
+            var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
+            hs.src = ('//s10.histats.com/js15_as.js');
+            (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+            })();</script>
+            <noscript><a href="/" target="_blank"><img src="//sstatic1.histats.com/0.gif?4879532&101" alt="site hit counter" border="0"></a></noscript>
+        </div>
+        <!-- Histats.com END -->
+    </footer>
+
+    <!-- Live Toast Notification (Bottom Left) -->
+    <div class="toast-notification" id="toast">
+        <img src="" id="toast-img" class="toast-img" alt="User">
+        <div class="toast-text">
+            <h4 id="toast-name">Name</h4>
+            <p id="toast-msg">Message</p>
+            <span class="time-ago">Just now</span>
+        </div>
+    </div>
+
+    <!-- JavaScript for Dynamic Functions -->
+    <script>
+        // Data for Offers (Randomized on Load)
+        const offers = [
+            {
+                title: "Receive $1,000 Aldi Gift Card",
+                desc: "Input your information to have a chance to receive $1,000 Aldi.",
+                img: "https://images.unsplash.com/photo-1578916171728-46686eac8d58?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                link: "https://smrturl.co/a/s94688418ae/17412?s1=fdd",
+                badge: "Hot Offer"
+            },
+            {
+                title: "Get $1,000 Shopping Voucher!",
+                desc: "Enter your Opinion to Have a chance to Get $1,000 voucher!",
+                img: "https://images.unsplash.com/photo-1607083206869-4c7672e72a8a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                link: "https://smrturl.co/a/s94688418ae/18396?s1=hg",
+                badge: "Trending"
+            },
+            {
+                title: "Win $50k Cash Prize!",
+                desc: "Enter Your Information to have a chance to Win $50k!",
+                img: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                link: "https://smrturl.co/a/s94688418ae/18251?s1=fdr",
+                badge: "Mega Prize"
+            },
+            // Duplicating to make the site look full of offers with different realistic images
+            {
+                title: "Aldi $1,000 Reward Entry",
+                desc: "Input your information to have a chance to receive $1,000 Aldi.",
+                img: "https://images.unsplash.com/photo-1534723452862-4c874018d66d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                link: "https://smrturl.co/a/s94688418ae/17412?s1=fdd",
+                badge: "USA Only"
+            },
+            {
+                title: "Claim $1,000 Voucher Today",
+                desc: "Enter your Opinion to Have a chance to Get $1,000 voucher!",
+                img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                link: "https://smrturl.co/a/s94688418ae/18396?s1=hg",
+                badge: "Fast Delivery"
+            },
+            {
+                title: "Enter to Win $50,000!",
+                desc: "Enter Your Information to have a chance to Win $50k!",
+                img: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                link: "https://smrturl.co/a/s94688418ae/18251?s1=fdr",
+                badge: "Closing Soon"
+            }
+        ];
+
+        // Shuffle offers to look fresh every time
+        offers.sort(() => Math.random() - 0.5);
+
+        const grid = document.getElementById('offers-grid');
+        offers.forEach(offer => {
+            grid.innerHTML += `
+                <div class="card">
+                    <div class="badge">${offer.badge}</div>
+                    <img src="${offer.img}" alt="Offer Image">
+                    <div class="card-body">
+                        <h3 class="card-title">${offer.title}</h3>
+                        <p style="margin-bottom: 20px; font-size: 14px; color: #555;">${offer.desc}</p>
+                        <a href="${offer.link}" class="btn" target="_blank">Click Here To Enter <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            `;
+        });
+
+        // Fake Data for Live Popups & Comments
+        const fakeUsers = [
+            { name: "Michael T.", msg: "Just completed the survey! Hoping for the $50k!", img: "https://randomuser.me/api/portraits/men/32.jpg" },
+            { name: "Jessica R.", msg: "Got my confirmation for the Aldi card! Thanks!", img: "https://randomuser.me/api/portraits/women/44.jpg" },
+            { name: "David L.", msg: "Wow, this is actually real. Just got my voucher code.", img: "https://randomuser.me/api/portraits/men/65.jpg" },
+            { name: "Amanda K.", msg: "Fingers crossed for the $1,000 Aldi reward!", img: "https://randomuser.me/api/portraits/women/12.jpg" },
+            { name: "James B.", msg: "Very easy to apply. Took me 2 minutes.", img: "https://randomuser.me/api/portraits/men/88.jpg" },
+            { name: "Sarah W.", msg: "My friend won last week, now it's my turn!", img: "https://randomuser.me/api/portraits/women/68.jpg" },
+            { name: "Robert P.", msg: "Entered the $50k giveaway. Thank you USA Rewards!", img: "https://randomuser.me/api/portraits/men/22.jpg" },
+            { name: "Emily C.", msg: "Love this site. Completely legit.", img: "https://randomuser.me/api/portraits/women/33.jpg" }
+        ];
+
+        // 1. Generate Static Comments at the bottom
+        const staticCommentsDiv = document.getElementById('static-comments');
+        fakeUsers.forEach((user, index) => {
+            let likes = Math.floor(Math.random() * 100) + 12;
+            let time = (index + 1) * 3;
+            staticCommentsDiv.innerHTML += `
+                <div class="comment">
+                    <img src="${user.img}" alt="User">
+                    <div>
+                        <div class="comment-content">
+                            <div class="comment-name">${user.name} <i class="fa-solid fa-circle-check" style="color: #0056b3; font-size: 12px;"></i></div>
+                            <div class="comment-text">${user.msg}</div>
+                        </div>
+                        <div class="comment-actions">
+                            <span>Like</span> • <span>Reply</span> • <span>${likes} <i class="fa-solid fa-thumbs-up" style="color:#0056b3;"></i></span> • <span>${time} mins ago</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        // 2. Live Toast Popup Logic (Bottom Left Corner)
+        const toast = document.getElementById('toast');
+        const toastImg = document.getElementById('toast-img');
+        const toastName = document.getElementById('toast-name');
+        const toastMsg = document.getElementById('toast-msg');
+
+        function showRandomToast() {
+            // Pick a random user
+            const randomUser = fakeUsers[Math.floor(Math.random() * fakeUsers.length)];
+            
+            toastImg.src = randomUser.img;
+            toastName.innerText = randomUser.name + " (USA)";
+            toastMsg.innerText = "Just entered an offer!";
+            
+            // Show toast
+            toast.classList.add('show');
+            
+            // Hide after 4 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        // Start showing live notifications every 7-10 seconds
+        setInterval(showRandomToast, 8000);
+        
+        // Initial toast after 2 seconds of loading
+        setTimeout(showRandomToast, 2000);
+
+    </script>
+</body>
+</html>
